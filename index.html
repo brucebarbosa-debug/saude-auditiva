@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audição Consciente | Saúde Auditiva</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f9fc;
+    color: #243447;
+}
+
+header {
+    background: #0d2538;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #5ee0c0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #5ee0c0;
+}
+
+.hero {
+    padding: 85px 8%;
+    background: linear-gradient(135deg, #0d2538, #176b76);
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    background: #5ee0c0;
+    color: #0d2538;
+    padding: 14px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+section {
+    padding: 65px 8%;
+}
+
+section h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #0d2538;
+    text-align: center;
+}
+
+.intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 35px;
+    line-height: 1.7;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 27px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #176b76;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.dark-section {
+    background: #0d2538;
+    color: white;
+}
+
+.dark-section h2 {
+    color: white;
+}
+
+.meter-box {
+    background: white;
+    color: #243447;
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.meter {
+    font-size: 65px;
+    font-weight: bold;
+    color: #176b76;
+    margin: 25px 0;
+}
+
+.bar-container {
+    background: #e4eaf0;
+    height: 25px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.bar {
+    height: 100%;
+    width: 0%;
+    background: #5ee0c0;
+    transition: width 0.15s;
+}
+
+.status {
+    padding: 15px;
+    border-radius: 12px;
+    background: #eaf5f3;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+button {
+    font-size: 16px;
+}
+
+.meter-btn {
+    background: #176b76;
+    color: white;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.meter-btn:hover {
+    background: #0d2538;
+}
+
+.stop-btn {
+    background: #d9534f;
+    color: white;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.tip {
+    border-left: 5px solid #5ee0c0;
+    padding: 20px;
+    background: #eaf5f3;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+footer {
+    background: #081a28;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 1.7;
+}
+
+.small {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+
+    .meter {
+        font-size: 48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎧 Audição Consciente</div>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#riscos">Riscos</a>
+        <a href="#cuidados">Cuidados</a>
+        <a href="#medidor">Medidor</a>
+        <a href="#curiosidades">Curiosidades</a>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+    <h1>Cuide da sua audição</h1>
+    <p>
+        A música faz parte da nossa vida, mas ouvir em volumes elevados
+        pode prejudicar a saúde auditiva. Descubra como utilizar fones
+        de ouvido de forma mais segura e consciente.
+    </p>
+    <a href="#cuidados" class="btn">Descubra como se proteger</a>
+</section>
+
+<section id="riscos">
+    <h2>Os riscos do uso excessivo de fones</h2>
+    <p class="intro">
+        O volume elevado e a exposição prolongada a sons intensos
+        podem causar danos às estruturas do ouvido interno.
+        A prevenção é fundamental para preservar a audição.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="icon">🔊</div>
+            <h3>Volume elevado</h3>
+            <p>
+                Sons muito altos podem danificar células sensoriais
+                do ouvido interno, podendo causar perda auditiva.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⏱️</div>
+            <h3>Exposição prolongada</h3>
+            <p>
+                Quanto maior o tempo de exposição ao som intenso,
+                maior pode ser o risco de danos auditivos.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">👂</div>
+            <h3>Zumbido</h3>
+            <p>
+                A exposição a sons intensos pode provocar zumbido,
+                sensação de ouvido abafado ou desconforto auditivo.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚠️</div>
+            <h3>Danos permanentes</h3>
+            <p>
+                A perda auditiva causada por exposição ao ruído
+                pode ser permanente e nem sempre apresenta sintomas iniciais.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="cuidados">
+    <h2>Como proteger sua audição</h2>
+    <p class="intro">
+        Pequenas atitudes no dia a dia podem ajudar a reduzir
+        os riscos relacionados ao uso de fones de ouvido.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="icon">🔉</div>
+            <h3>Reduza o volume</h3>
+            <p>
+                Evite ouvir música em volumes elevados.
+                Se possível, mantenha o volume abaixo de 60%
+                da capacidade do dispositivo.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⏸️</div>
+            <h3>Faça pausas</h3>
+            <p>
+                Interrompa periodicamente o uso dos fones
+                para descansar da exposição sonora.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎧</div>
+            <h3>Use fones adequados</h3>
+            <p>
+                Fones com cancelamento de ruído podem ajudar
+                a evitar que você aumente o volume em
+                ambientes barulhentos.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🩺</div>
+            <h3>Procure um especialista</h3>
+            <p>
+                Em caso de zumbido, dificuldade para ouvir,
+                dor ou sensação de ouvido abafado, procure
+                um profissional de saúde.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="dark-section" id="medidor">
+    <h2>Medidor de ruído</h2>
+    <p class="intro">
+        Utilize o microfone do seu computador para observar
+        uma estimativa da intensidade sonora do ambiente.
+    </p>
+
+    <div class="meter-box">
+        <h3>Monitor de som ambiente</h3>
+
+        <div class="meter" id="display">-- dB</div>
+
+        <div class="bar-container">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <div class="status" id="status">
+            Clique em iniciar para medir o som.
+        </div>
+
+        <button class="meter-btn" id="startBtn" onclick="startMeter()">
+            🎙️ Iniciar medição
+        </button>
+
+        <button class="stop-btn" onclick="stopMeter()">
+            ⏹ Parar
+        </button>
+
+        <p class="small">
+            A medição é uma estimativa não calibrada, baseada no sinal
+            do microfone. Não equivale a um sonômetro profissional
+            nem mede dB SPL com precisão.
+        </p>
+    </div>
+</section>
+
+<section id="curiosidades">
+    <h2>Você sabia?</h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>O cérebro processa os sons</h3>
+            <p>
+                A audição permite que o cérebro interprete
+                sons, fala, música e sinais do ambiente.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🦻</div>
+            <h3>O ouvido é sensível</h3>
+            <p>
+                O ouvido interno possui células sensoriais
+                delicadas que ajudam a transformar vibrações
+                sonoras em sinais nervosos.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌎</div>
+            <h3>Prevenção é importante</h3>
+            <p>
+                A proteção contra sons intensos é uma das
+                principais formas de prevenir perdas auditivas
+                relacionadas ao ruído.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Uma dica importante</h2>
+    <div class="tip">
+        <strong>
+            Ouvir música com responsabilidade é cuidar da sua saúde.
+        </strong>
+        <br><br>
+        Reduza o volume, faça pausas e esteja atento aos sinais
+        que seus ouvidos podem apresentar. Sua audição merece cuidado
+        todos os dias.
+    </div>
+</section>
+
+<footer>
+    <h3>Audição Consciente 🎧</h3>
+    <p>Informação e prevenção para uma audição saudável.</p>
+    <p class="small">
+        Site educativo. Não substitui avaliação médica,
+        audiológica ou medição profissional de ruído.
+    </p>
+    <p class="small">
+        © 2026 Audição Consciente
+    </p>
+</footer>
+
+<script>
+let audioContext;
+let analyser;
+let microphone;
+let stream;
+let animation;
+let running = false;
+
+async function startMeter() {
+    if (running) return;
+
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        audioContext = new (window.AudioContext ||
+            window.webkitAudioContext)();
+
+        await audioContext.resume();
+
+        microphone = audioContext.createMediaStreamSource(stream);
+        analyser = audioContext.createAnalyser();
+
+        analyser.fftSize = 2048;
+        microphone.connect(analyser);
+
+        running = true;
+
+        document.getElementById("status").innerText =
+            "Microfone ativo. Medindo o som ambiente.";
+
+        measure();
+    } catch (error) {
+        document.getElementById("status").innerText =
+            "Não foi possível acessar o microfone. " +
+            "Verifique a permissão do navegador.";
+    }
+}
+
+function measure() {
+    if (!running) return;
+
+    const data = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(data);
+
+    let sum = 0;
+
+    for (let i = 0; i < data.length; i++) {
+        sum += data[i] * data[i];
+    }
+
+    const rms = Math.sqrt(sum / data.length);
+
+    // Estimativa relativa, não calibrada em dB SPL.
+    let db = rms > 0
+        ? Math.round(20 * Math.log10(rms) + 90)
+        : 0;
+
+    db = Math.max(0, Math.min(100, db));
+
+    document.getElementById("display").innerText =
+        db + " dB*";
+
+    document.getElementById("bar").style.width =
+        db + "%";
+
+    let status = "";
+
+    if (db < 30) {
+        status = "Ambiente muito silencioso (estimativa)";
+    } else if (db < 50) {
+        status = "Ambiente silencioso (estimativa)";
+    } else if (db < 70) {
+        status = "Som moderado (estimativa)";
+    } else if (db < 85) {
+        status = "Som elevado (estimativa)";
+    } else {
+        status = "Sinal elevado! Atenção (estimativa)";
+    }
+
+    document.getElementById("status").innerText = status;
+
+    animation = requestAnimationFrame(measure);
+}
+
+function stopMeter() {
+    running = false;
+
+    if (animation) {
+        cancelAnimationFrame(animation);
+    }
+
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        stream = null;
+    }
+
+    if (audioContext) {
+        audioContext.close();
+        audioContext = null;
+    }
+
+    document.getElementById("display").innerText = "-- dB";
+    document.getElementById("bar").style.width = "0%";
+    document.getElementById("status").innerText =
+        "Medição parada.";
+}
+</script>
+
+</body>
+</html>
